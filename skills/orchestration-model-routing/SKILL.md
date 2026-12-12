@@ -1,6 +1,6 @@
 ---
 name: "orchestration-model-routing"
-description: "Use before spawning, delegating to or briefing a subagent, worker or child thread, and when choosing or comparing models, providers or effort levels for delegated work. Reads what this session can spawn, each provider's quota and slopalytics.com benchmarks, then confirms the spawn plan with the developer."
+description: "Use before spawning, delegating to or briefing a subagent, worker or child thread, and when choosing or comparing models, providers or effort levels for delegated work. Reads what this session can spawn, each provider's quota and current benchmarks from slopalytics.com or Artificial Analysis, then confirms the spawn plan with the developer."
 ---
 
 # Orchestration model routing
@@ -85,11 +85,27 @@ node .agents/skills/orchestration-model-routing/scripts/slopalytics.mjs \
 
 Pass the model ids from step 3 and every effort level you may run. `--help` lists the other flags.
 
-- A model the script reports as not on the site is **unbenchmarked**. Say so; do not estimate it.
-- The site does not measure hallucination rate, long-context recall, web research or writing
-  quality. For those, use vendor guidance and say the claim is not benchmarked.
-- When the script fails, use [references/benchmark-snapshot.md](references/benchmark-snapshot.md)
-  and tell the developer its date.
+The script prints the site's snapshot date. slopalytics.com lags Artificial Analysis by days or
+weeks, so a new model can be missing from it while its scores are already public. When the
+snapshot is more than 7 days old, or a candidate is missing from it, search the web and read
+Artificial Analysis directly:
+
+- `https://artificialanalysis.ai/models/<model-slug>` gives the intelligence index, time per task
+  and output tokens at each effort level, and the price per token. Read it with the
+  [agent-browser skill](../agent-browser/SKILL.md) or a web fetch.
+- Its launch article for the model, under `artificialanalysis.ai/articles/`, gives the cost per
+  task, the coding agent index and the hallucination rate (AA-Omniscience).
+- Quote the index version beside the number. Compare two models only within one index version.
+
+The vendor's launch post has more benchmarks, but the vendor ran them. Label them vendor-run.
+
+- A model with no score at Artificial Analysis or slopalytics.com is **unbenchmarked**. Say so; do
+  not estimate it.
+- Neither site measures long-context recall, web research or writing quality. For those, use
+  vendor guidance and say the claim is not benchmarked.
+- When the script and the web reads both fail, use
+  [references/benchmark-snapshot.md](references/benchmark-snapshot.md) and tell the developer its
+  date.
 
 Done when every candidate has numbers at the effort you would run it at, or is marked unbenchmarked.
 
@@ -106,7 +122,11 @@ For each worker, in this order:
    A model that takes many minutes per task suits an unattended run, not a developer who is waiting.
 5. For bulk search, extraction and classification, take the cheapest model that is good enough.
 6. Leave out a provider that is tight or unknown unless the developer says yes.
-7. Give a review or a fact-check to a family other than the one that wrote the work.
+7. Give a review or a fact-check to a family other than the one that wrote the work, and prefer
+   the lower hallucination rate for it.
+8. Keep a deadline effort such as `persistent`, which runs for hours, for unattended work with a
+   test or metric the model can iterate against. It is never the pick for a developer who is
+   waiting.
 
 ## 7. Show the spawn plan and confirm
 
@@ -117,7 +137,7 @@ Spawn plan
 | # | Task | Provider · model · effort | Evidence at that effort | Quota |
 | 1 | <task> | <provider> · <model> · <effort> | intelligence <n>, coding <n>, $<n> and <n>s per task | <provider>: <n>% left, resets <local time>, <state> |
 Limits you set: <each limit, or none>
-Benchmarks:     slopalytics.com, site snapshot <date> | dated snapshot file <date>
+Benchmarks:     slopalytics.com, site snapshot <date> | artificialanalysis.ai, read <date>, index <version> | dated snapshot file <date>
 Not benchmarked: <each claim or model with no number behind it, or none>
 Your session:   <provider and model that plans and reviews>
 Question:       <the one thing in doubt, with your recommendation> | none

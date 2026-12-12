@@ -20,7 +20,10 @@ Otherwise report the two dates and stop.
    provider that meets the brief and report what you chose.
 2. **Benchmarks, no worker needed.** Run
    `node .agents/skills/orchestration-model-routing/scripts/slopalytics.mjs --effort medium,high`
-   and rewrite `benchmark-snapshot.md` from its output: the site's snapshot date, the medium table,
+   and check the site's snapshot date. For each model the site lacks, or for every model when the
+   snapshot is more than 7 days old, search the web and read the model's Artificial Analysis page
+   and launch article (SKILL.md step 5). Rewrite `benchmark-snapshot.md` from what you read: each
+   source's date and index version, the medium table,
    and what the numbers say about the default worker, the hardest work, cheap bulk work and any
    model too slow to wait on. Label that reading as inference.
 3. **Vendor research, one worker per family** in the session's model list (Anthropic, OpenAI,
