@@ -28,6 +28,14 @@ needs a page it opened in this session.
   pause for clarification or run broader tests than asked.
 - Naming: Astra is the frontier tier, Sol the workhorse, Terra the visual, computer-use and writing
   model, Luna the cheap tier.
+- GPT-6.3 Astra (released 2026-12-11) defaults to medium effort; the other Codex models default to
+  low. Observed in `orchestrator_capabilities`, 2026-12-12.
+- GPT-6.3 Astra's `persistent` effort gives the model a deadline of up to 24 hours instead of an
+  effort level. Brief it with the stop condition and the check that proves it, or it spends the
+  whole deadline. Third-party, Artificial Analysis, 2026-12-11.
+- GPT-6.3 Astra abstains less and hallucinates more than GPT-6.2 Astra (64% on AA-Omniscience).
+  Tell it to answer "not found" rather than guess, and to cite a source for each fact.
+  Third-party, Artificial Analysis, 2026-12-11.
 
 ## Gemini (Antigravity)
 
@@ -45,6 +53,9 @@ needs a page it opened in this session.
 - Provider ids are `claudeAgent`, `codex` and `antigravity`. The effort option is `effort` for
   Claude, `reasoningEffort` for Codex and `thought_level` for Gemini. `orchestrator_capabilities`
   is the live source; these names are here so a mismatch is easy to spot.
+- Observed 2026-12-12: Codex efforts run up to `ultra`, plus `persistent` on GPT-6.3 Astra only.
+  Claude efforts run up to `ultrathink`. Gemini 4 Neon and Hydrogen take `xhigh`; Carbon stops
+  at `high`.
 
 ## Sources read on 2026-11-24
 
@@ -54,5 +65,9 @@ needs a page it opened in this session.
   pages and changelog under `developers.openai.com/api/docs`.
 - Google: the model, thinking, pricing and deprecation pages under `aistudio.google.com/docs`, and
   the model and subagent pages under `antigravity.google/docs`.
+
+Added 2026-12-12 from the
+[Artificial Analysis launch article](https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence)
+for GPT-6.3 Astra. The vendor guides above were not re-read that day.
 
 To refresh this page, follow [refresh-model-research.md](refresh-model-research.md).
