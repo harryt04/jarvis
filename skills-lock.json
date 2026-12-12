@@ -24,10 +24,10 @@
     },
     "council": {
       "source": "t3dotgg/tstack",
-      "commit": "11e37a74d0a6868c121cd0910ab2b3bd9873b92a",
+      "commit": "1b7c50ecfdd85154180fa0282a75a7f635ea451e",
       "sourceType": "github",
       "skillPath": "skills/council/SKILL.md",
-      "computedHash": "2b07ab25fa4a1bb07c70b89b8eaf4a5bb43c673faead94aa7f3e608e19577e4e"
+      "computedHash": "7c9113554655ccf8154f81bdc8f47cdee5d7c95c3de5b59b068c018d59199de1"
     },
     "find-issues": {
       "source": "AksharP5/apstack",
