@@ -1,6 +1,8 @@
 # Coolify MCP connection
 
 Recorded: 2026-11-07. Updated: 2026-11-24. Scope: Harry's Coolify endpoint, credential location, and how agents use it.
+**Retired, 2026-12-12.** Harry moved his apps to Vercel and is shutting this server down; see [the Vercel and Neon guide](vercel.md). Before shutdown, every app's env vars were exported to `~/.jarvis/secrets/coolify-env-export/` on the Linux workstation. The rest of this page is history.
+
 Status: authenticated MCP audit and authorized deployment recovery on 2026-11-07. On 2026-11-09 the token was stored at the user level on the Linux workstation (below). No persistent harness MCP configuration is installed.
 
 ## Quick start for agents (2026-11-09)
