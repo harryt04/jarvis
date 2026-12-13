@@ -20,6 +20,7 @@ remain the source of truth for full instructions and invocation details.
 | [grill-with-docs](grill-with-docs/SKILL.md) | Sharpens a plan through an interview while creating supporting ADR and glossary documents. |
 | [handoff](handoff/SKILL.md) | Produces a compact handoff document so another agent can continue the current work. |
 | [implement-spec](implement-spec/SKILL.md) | Implements the result of the `/to-spec` and `/to-tickets` workflows. |
+| [inbox-zero](inbox-zero/SKILL.md) | Sorts Harry's Gmail into labels and archives everything that needs no action, leaving the inbox as a to-do list. |
 | [lavish](lavish/SKILL.md) | Creates rich HTML artifacts that users can review and annotate. |
 | [lighthouse-audit](lighthouse-audit/SKILL.md) | Runs and coordinates Lighthouse audits across cataloged web repositories and prepares fixes as PRs. |
 | [machine-init](machine-init/SKILL.md) | Sets up indexed repositories, shell aliases, and available coding-agent sign-ins on a local or remote machine. |

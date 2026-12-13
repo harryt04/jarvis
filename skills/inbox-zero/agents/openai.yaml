@@ -1,0 +1,3 @@
+interface:
+  display_name: "Inbox Zero"
+  short_description: "Sort Gmail down to a to-do list of mail that needs Harry"
