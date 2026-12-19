@@ -28,8 +28,9 @@ needs a page it opened in this session.
   pause for clarification or run broader tests than asked.
 - Naming: Astra is the frontier tier, Sol the workhorse, Terra the visual, computer-use and writing
   model, Luna the cheap tier.
-- GPT-6.3 Astra (released 2026-12-11) defaults to medium effort; the other Codex models default to
-  low. Observed in `orchestrator_capabilities`, 2026-12-12.
+- T3 Code reports a default effort of low for GPT-6.3 Astra, Sol and Terra, and medium for Luna.
+  Astra scores 38.6 at low and 53.7 at medium, so always set it. Observed in
+  `orchestrator_capabilities`, 2026-12-19.
 - GPT-6.3 Astra's `persistent` effort gives the model a deadline of up to 24 hours instead of an
   effort level. Brief it with the stop condition and the check that proves it, or it spends the
   whole deadline. Third-party, Artificial Analysis, 2026-12-11.
@@ -40,11 +41,18 @@ needs a page it opened in this session.
 ## Gemini (Antigravity)
 
 - Naming: Carbon is the deepest tier, Neon the balanced one, Hydrogen the fast executor. An
-  Orchestrator model plans with Carbon, Neon or Argon and executes with Hydrogen; its effort is fixed.
+  Orchestrator model plans with Carbon or Neon; its effort is fixed. Since 2026-12-18 it can
+  execute with Helium.
+- Gemini Helium (`gemini-helium`, released 2026-12-18) succeeds Hydrogen at the same price. Google
+  aims it at parallel subagents and high-volume work, and Neon at planning. Its default effort is
+  high. Vendor-stated, 2026-12-18, except the default and "succeeds", from Artificial Analysis.
+- Helium's hallucination rate rises as effort falls: 16% at high, 20% at medium, 30% at low. Ask a
+  low-effort worker to answer "not found" rather than guess. Third-party, Artificial Analysis,
+  2026-12-19.
 - A subagent starts with no parent history. Give it the verification commands.
 - In the Gemini API, Google Search grounding and URL context are opt-in tools. Whether Antigravity
   sessions get web search by default was not found in Google's docs.
-- No Gemini 4 model accepts the `minimal` thinking level.
+- No Gemini 4 model accepts the `minimal` thinking level. Helium does in the Gemini API.
 - Observed in one research session: Gemini 4 Neon at medium took the longest of the three families
   on the same brief.
 
@@ -56,6 +64,7 @@ needs a page it opened in this session.
 - Observed 2026-12-12: Codex efforts run up to `ultra`, plus `persistent` on GPT-6.3 Astra only.
   Claude efforts run up to `ultrathink`. Gemini 4 Neon and Hydrogen take `xhigh`; Carbon stops
   at `high`.
+- Observed 2026-12-19: Helium takes low to `xhigh` in T3 Code. Its `minimal` level is not offered.
 
 ## Sources read on 2026-11-24
 
@@ -68,6 +77,10 @@ needs a page it opened in this session.
 
 Added 2026-12-12 from the
 [Artificial Analysis launch article](https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence)
-for GPT-6.3 Astra. The vendor guides above were not re-read that day.
+for GPT-6.3 Astra. Added 2026-12-19 for Gemini Helium: the
+[Google launch post](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/),
+the [Antigravity post](https://antigravity.google/blog/gemini-helium-in-google-antigravity/) and the
+[Artificial Analysis article](https://artificialanalysis.ai/articles/gemini-helium). The vendor
+guides above were not re-read on either day, so their lines still date from 2026-11-24.
 
 To refresh this page, follow [refresh-model-research.md](refresh-model-research.md).

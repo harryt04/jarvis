@@ -74,7 +74,15 @@ Done when each provider in the plan has one line: percent left, reset time and s
 
 ## 5. Read the benchmarks
 
-slopalytics.com is this skill's benchmark source for comparing models. It republishes Artificial Analysis data for each model at each effort level: an
+Three sources, each for its own question:
+
+| Source | Use it for |
+| --- | --- |
+| slopalytics.com | A quick table of every model at each effort |
+| artificialanalysis.ai | The current index version, new models, hallucination, knowledge work, and scores inside Codex, Claude Code and Antigravity CLI |
+| deepswe.datacurve.ai | Long coding tasks, when the exact model is on the board |
+
+slopalytics.com republishes Artificial Analysis data for each model at each effort level: an
 intelligence index, a coding index, cost per task and seconds per task. The page loads its data
 with JavaScript, so read it with the bundled script:
 
@@ -86,23 +94,32 @@ node .agents/skills/orchestration-model-routing/scripts/slopalytics.mjs \
 Pass the model ids from step 3 and every effort level you may run. `--help` lists the other flags.
 
 The script prints the site's snapshot date. slopalytics.com lags Artificial Analysis by days or
-weeks, so a new model can be missing from it while its scores are already public. When the
-snapshot is more than 7 days old, or a candidate is missing from it, search the web and read
-Artificial Analysis directly:
+weeks, so a new model can be missing from it while its scores are already public. Its scores can
+also come from an older index version, which the script does not print: on 2026-12-19 a 3-day-old
+snapshot still held v5.0.2 scores after v5.1 had launched. Open one Artificial Analysis model page to
+read the current index version and its launch date. When the snapshot predates that launch, is more
+than 7 days old, or lacks a candidate, read every candidate from Artificial Analysis directly:
 
 - `https://artificialanalysis.ai/models/<model-slug>` gives the intelligence index, time per task
   and output tokens at each effort level, and the price per token. Read it with the
   [agent-browser skill](../agent-browser/SKILL.md) or a web fetch.
 - Its launch article for the model, under `artificialanalysis.ai/articles/`, gives the cost per
   task, the coding agent index and the hallucination rate (AA-Omniscience).
+- `https://artificialanalysis.ai/agents/coding-agents` scores models inside their own CLI. Prefer it
+  over the plain coding index for code work.
 - Quote the index version beside the number. Compare two models only within one index version.
+
+DeepSWE adds models slowly, and a score for an older model is not evidence for its successor. Read
+the board with the agent-browser skill, or take every effort level from
+`https://deepswe.datacurve.ai/artifacts/v1.1/leaderboard-live.json`. If the exact model is absent,
+say DeepSWE has not tested it.
 
 The vendor's launch post has more benchmarks, but the vendor ran them. Label them vendor-run.
 
 - A model with no score at Artificial Analysis or slopalytics.com is **unbenchmarked**. Say so; do
   not estimate it.
-- Neither site measures long-context recall, web research or writing quality. For those, use
-  vendor guidance and say the claim is not benchmarked.
+- These sources do not measure long-context recall, live web research or code review. For those,
+  use vendor guidance and say the claim is not benchmarked.
 - When the script and the web reads both fail, use
   [references/benchmark-snapshot.md](references/benchmark-snapshot.md) and tell the developer its
   date.
@@ -111,7 +128,9 @@ Done when every candidate has numbers at the effort you would run it at, or is m
 
 ## 6. Choose
 
-For each worker, in this order:
+Start from [references/model-picks.md](references/model-picks.md), which names a dated pick per task
+in each family. Where step 5's live numbers disagree with it, the live numbers win. Then, for each
+worker, in this order:
 
 1. Stay inside the developer's limits and the list from step 3.
 2. Compare at the effort you will run. A score at max says nothing about medium, and effort moves
@@ -137,7 +156,7 @@ Spawn plan
 | # | Task | Provider · model · effort | Evidence at that effort | Quota |
 | 1 | <task> | <provider> · <model> · <effort> | intelligence <n>, coding <n>, $<n> and <n>s per task | <provider>: <n>% left, resets <local time>, <state> |
 Limits you set: <each limit, or none>
-Benchmarks:     slopalytics.com, site snapshot <date> | artificialanalysis.ai, read <date>, index <version> | dated snapshot file <date>
+Benchmarks:     slopalytics.com, site snapshot <date>, index <version> | artificialanalysis.ai, read <date>, index <version> | dated snapshot file <date>
 Not benchmarked: <each claim or model with no number behind it, or none>
 Your session:   <provider and model that plans and reviews>
 Question:       <the one thing in doubt, with your recommendation> | none
@@ -176,6 +195,7 @@ claim that stayed unbenchmarked.
 
 ## Keeping the research current
 
-The two reference pages are dated. When a date is more than 14 days old, or the session's model
-list names a model they do not mention, tell the developer and offer
+The three dated reference pages are the picks, the benchmark snapshot and the briefing traps. When a
+date is more than 14 days old, or the session's model list names a model they do not mention, tell
+the developer and offer
 [references/refresh-model-research.md](references/refresh-model-research.md).
